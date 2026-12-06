@@ -1,0 +1,363 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* "Warm Academia": warm paper neutrals + deep pine green + amber accents */
+  --background: oklch(0.982 0.008 85);
+  --foreground: oklch(0.22 0.015 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.015 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.015 60);
+  --primary: oklch(0.45 0.095 155);
+  --primary-foreground: oklch(0.98 0.005 85);
+  --secondary: oklch(0.955 0.012 85);
+  --secondary-foreground: oklch(0.3 0.02 60);
+  --muted: oklch(0.958 0.01 85);
+  --muted-foreground: oklch(0.52 0.02 60);
+  --accent: oklch(0.945 0.035 80);
+  --accent-foreground: oklch(0.3 0.04 60);
+  --destructive: oklch(0.55 0.2 25);
+  --border: oklch(0.9 0.012 80);
+  --input: oklch(0.92 0.012 80);
+  --ring: oklch(0.45 0.095 155);
+  --chart-1: oklch(0.45 0.095 155);
+  --chart-2: oklch(0.68 0.13 75);
+  --chart-3: oklch(0.62 0.15 30);
+  --chart-4: oklch(0.55 0.06 150);
+  --chart-5: oklch(0.5 0.12 320);
+  --sidebar: oklch(0.965 0.012 85);
+  --sidebar-foreground: oklch(0.25 0.015 60);
+  --sidebar-primary: oklch(0.45 0.095 155);
+  --sidebar-primary-foreground: oklch(0.98 0.005 85);
+  --sidebar-accent: oklch(0.93 0.025 82);
+  --sidebar-accent-foreground: oklch(0.3 0.03 60);
+  --sidebar-border: oklch(0.89 0.012 80);
+  --sidebar-ring: oklch(0.45 0.095 155);
+}
+
+.dark {
+  --background: oklch(0.17 0.01 85);
+  --foreground: oklch(0.95 0.008 85);
+  --card: oklch(0.215 0.012 85);
+  --card-foreground: oklch(0.95 0.008 85);
+  --popover: oklch(0.215 0.012 85);
+  --popover-foreground: oklch(0.95 0.008 85);
+  --primary: oklch(0.72 0.12 155);
+  --primary-foreground: oklch(0.17 0.01 85);
+  --secondary: oklch(0.27 0.015 85);
+  --secondary-foreground: oklch(0.95 0.008 85);
+  --muted: oklch(0.24 0.012 85);
+  --muted-foreground: oklch(0.7 0.015 80);
+  --accent: oklch(0.29 0.03 82);
+  --accent-foreground: oklch(0.95 0.008 85);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.12 155);
+  --chart-1: oklch(0.72 0.12 155);
+  --chart-2: oklch(0.75 0.13 75);
+  --chart-3: oklch(0.68 0.15 30);
+  --chart-4: oklch(0.6 0.06 150);
+  --chart-5: oklch(0.6 0.12 320);
+  --sidebar: oklch(0.2 0.012 85);
+  --sidebar-foreground: oklch(0.95 0.008 85);
+  --sidebar-primary: oklch(0.72 0.12 155);
+  --sidebar-primary-foreground: oklch(0.17 0.01 85);
+  --sidebar-accent: oklch(0.26 0.025 82);
+  --sidebar-accent-foreground: oklch(0.95 0.008 85);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.12 155);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom scrollbar styling */
+.scroll-pretty::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-pretty::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-pretty::-webkit-scrollbar-thumb {
+  background-color: oklch(0.55 0.13 160 / 0.3);
+  border-radius: 9999px;
+}
+.scroll-pretty::-webkit-scrollbar-thumb:hover {
+  background-color: oklch(0.55 0.13 160 / 0.5);
+}
+.dark .scroll-pretty::-webkit-scrollbar-thumb {
+  background-color: oklch(0.7 0.15 160 / 0.3);
+}
+
+/* Notes prose styling */
+.notes-prose {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+.notes-prose h1 {
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+.notes-prose h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid oklch(0.55 0.13 160 / 0.25);
+  color: var(--foreground);
+  scroll-margin-top: 6rem;
+}
+.notes-prose h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: oklch(0.42 0.11 165);
+  scroll-margin-top: 6rem;
+}
+.dark .notes-prose h3 {
+  color: oklch(0.75 0.15 160);
+}
+.notes-prose h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+  color: var(--foreground);
+}
+.notes-prose p {
+  margin-bottom: 0.85rem;
+}
+.notes-prose ul,
+.notes-prose ol {
+  margin: 0.5rem 0 1rem 0;
+  padding-left: 1.5rem;
+}
+.notes-prose ul {
+  list-style: disc;
+}
+.notes-prose ol {
+  list-style: decimal;
+}
+.notes-prose li {
+  margin-bottom: 0.35rem;
+}
+.notes-prose strong {
+  font-weight: 700;
+  color: var(--foreground);
+}
+.notes-prose em {
+  font-style: italic;
+}
+.notes-prose code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85em;
+  background: oklch(0.55 0.13 160 / 0.1);
+  color: oklch(0.4 0.12 165);
+  padding: 0.1em 0.35em;
+  border-radius: 0.3rem;
+}
+.dark .notes-prose code {
+  background: oklch(0.7 0.15 160 / 0.18);
+  color: oklch(0.82 0.12 160);
+}
+.notes-prose blockquote {
+  border-left: 4px solid oklch(0.55 0.13 160);
+  background: oklch(0.55 0.13 160 / 0.06);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+}
+.notes-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.notes-prose th {
+  background: oklch(0.55 0.13 160 / 0.15);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid oklch(0.55 0.13 160 / 0.2);
+}
+.notes-prose td {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid oklch(0.55 0.13 160 / 0.15);
+}
+.notes-prose tr:nth-child(even) td {
+  background: oklch(0.55 0.13 160 / 0.04);
+}
+.dark .notes-prose th {
+  background: oklch(0.7 0.15 160 / 0.2);
+}
+.notes-prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* Formula box */
+.formula-box {
+  background: oklch(0.55 0.13 160 / 0.07);
+  border-left: 4px solid oklch(0.55 0.13 160);
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  margin: 0.85rem 0;
+  font-family: var(--font-geist-mono), monospace;
+  overflow-x: auto;
+}
+.dark .formula-box {
+  background: oklch(0.7 0.15 160 / 0.12);
+}
+
+/* Print friendly — proper PDF export layout */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  /* Hide sidebar, header, footer, nav */
+  aside, header, nav, footer {
+    display: none !important;
+  }
+  /* Full-width main content */
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+  /* Reset scroll areas */
+  .scroll-pretty {
+    overflow: visible !important;
+  }
+  /* Notes styling for print */
+  .notes-prose {
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #000 !important;
+    max-width: 100% !important;
+  }
+  .notes-prose h1,
+  .notes-prose h2,
+  .notes-prose h3,
+  .notes-prose h4 {
+    color: #000 !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .notes-prose h2 {
+    border-bottom: 2px solid #333 !important;
+    page-break-before: auto;
+  }
+  .notes-prose p,
+  .notes-prose ul,
+  .notes-prose ol,
+  .notes-prose table,
+  .notes-prose .formula-box,
+  .notes-prose blockquote {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .notes-prose table {
+    border: 1px solid #333 !important;
+  }
+  .notes-prose th {
+    background: #ddd !important;
+    color: #000 !important;
+  }
+  .notes-prose .formula-box {
+    border: 1px solid #333 !important;
+    background: #f5f5f5 !important;
+    color: #000 !important;
+  }
+  /* Callouts: remove backgrounds, keep borders */
+  .notes-prose [class*="border-l"] {
+    border-left-width: 4px !important;
+    background: transparent !important;
+  }
+  /* Force white background */
+  body {
+    background: white !important;
+  }
+  /* Avoid orphan headings */
+  .notes-prose h2::after {
+    content: "";
+    display: block;
+    height: 0.5em;
+  }
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+}
+
+/* Gradient text */
+.gradient-text-eco {
+  background: linear-gradient(135deg, oklch(0.55 0.13 160), oklch(0.55 0.15 200));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
