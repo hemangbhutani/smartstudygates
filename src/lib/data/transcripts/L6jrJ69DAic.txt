@@ -1,0 +1,17 @@
+Transcript unavailable for this lecture.
+
+Lecture 15 of NPTEL course "Applied Environmental Microbiology" (IIT Roorkee).
+Video ID: L6jrJ69DAic
+Watch directly at: https://www.youtube.com/watch?v=L6jrJ69DAic
+Playlist: https://www.youtube.com/playlist?list=PL3MO67NH2XxKv9kb-rUGWdkiTOOQZekHD
+
+
+Lecture Description:
+This lecture includes the diversity in bacteria on the basis of function.
+
+
+Note: The transcript for this lecture could not be fetched automatically because YouTube is currently blocking this server's IP from accessing its caption/player API ("Sign in to confirm you're not a bot" — IP-level block on the cloud hosting this notes app). Attempts were made via agent-browser (timedtext), the youtubei/v1/player InnerTube API across WEB/ANDROID/IOS/TVHTML5 clients, yt-dlp, youtube-transcript-api (Python), youtube-transcript (npm), and several third-party transcript proxies (youtubetranscript.com, kome.ai, tactiq.io, supadata) — all returned the same bot-detection response.
+
+To read the transcript for this lecture, please open the video at the URL above and use YouTube's built-in captions viewer (the CC button), or download the auto-generated subtitle file directly. If you have a working transcript file for this video, you can replace this stub at:
+  - /home/z/my-project/public/transcripts/L6jrJ69DAic.txt
+  - /home/z/my-project/src/lib/data/transcripts/L6jrJ69DAic.txt
