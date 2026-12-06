@@ -1,6 +1,9 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -18,6 +21,14 @@ model User {
   updatedAt DateTime @updatedAt
 }
 
+// ============================================================
+// §8 MEASUREMENT LAYER — raw-first storage (Day 1 baseline)
+// Every question answer, every sprint session. localStorage
+// (Zustand persist) remains the read path; this DB is the
+// durable raw event log.
+// ============================================================
+
+/// One row per answered question — the questionAnswered event contract
 model QuestionEvent {
   id           Int       @id @default(autoincrement())
   questionId   String
@@ -25,14 +36,14 @@ model QuestionEvent {
   moduleId     String?
   subjectId    String?
   sprintId     String?
-  source       String?
+  source       String? // pyq | example | nyq | ez_numerical | topic_quiz | enormous_quiz
   difficulty   String?
   correct      Boolean
   chosenAnswer String?
-  shownAt      DateTime?
+  shownAt      DateTime? // when the question was displayed
   answeredAt   DateTime  @default(now())
-  durationMs   Int?
-  timeBoxSec   Int?
+  durationMs   Int? // answeredAt - shownAt
+  timeBoxSec   Int? // benchmark budget for this question
   marks        Int?
   createdAt    DateTime  @default(now())
 
@@ -41,11 +52,12 @@ model QuestionEvent {
   @@index([answeredAt])
 }
 
+/// One row per completed sprint — the sprint report card source
 model SprintSession {
   id            Int      @id @default(autoincrement())
   sprintId      String   @unique
-  label         String?
-  mode          String   @default("daily")
+  label         String? // e.g. "Day 1 — The Numerical Language" / "Daily Sprint"
+  mode          String   @default("daily") // daily | focus
   startedAt     DateTime
   finishedAt    DateTime @default(now())
   questionCount Int
