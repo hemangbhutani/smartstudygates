@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model QuestionEvent {
+  id           Int       @id @default(autoincrement())
+  questionId   String
+  topicId      String
+  moduleId     String?
+  subjectId    String?
+  sprintId     String?
+  source       String?
+  difficulty   String?
+  correct      Boolean
+  chosenAnswer String?
+  shownAt      DateTime?
+  answeredAt   DateTime  @default(now())
+  durationMs   Int?
+  timeBoxSec   Int?
+  marks        Int?
+  createdAt    DateTime  @default(now())
+
+  @@index([topicId])
+  @@index([sprintId])
+  @@index([answeredAt])
+}
+
+model SprintSession {
+  id            Int      @id @default(autoincrement())
+  sprintId      String   @unique
+  label         String?
+  mode          String   @default("daily")
+  startedAt     DateTime
+  finishedAt    DateTime @default(now())
+  questionCount Int
+  attempted     Int
+  correct       Int
+  score         Float    @default(0)
+  totalMarks    Float    @default(0)
+  accuracy      Int      @default(0)
+  timeTakenSec  Int      @default(0)
+  avgDurationMs Int?
+  createdAt     DateTime @default(now())
+
+  @@index([finishedAt])
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
