@@ -2,7 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
+  // Ship the SQLite database inside the serverless bundle so
+  // src/lib/db.ts can copy it to /tmp on Vercel cold starts.
+  outputFileTracingIncludes: {
+    "/api/events": ["./db/custom.db"],
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
