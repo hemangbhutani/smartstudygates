@@ -70,3 +70,80 @@ export const db =
   })
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = db
+
+// ------------------------------------------------------------
+// Runtime schema bootstrap
+// ------------------------------------------------------------
+// The SQLite file lives outside the deployment on some hosts (e.g.
+// Vercel serverless with a fresh /tmp database), so tables may be
+// missing. Idempotently create the tables used by /api/events.
+// Mirrors prisma/schema.prisma exactly.
+
+let schemaPromise: Promise<void> | null = null
+
+export function ensureSchema(): Promise<void> {
+  if (!schemaPromise) {
+    schemaPromise = (async () => {
+      try {
+        await db.$executeRawUnsafe(`
+          CREATE TABLE IF NOT EXISTS "QuestionEvent" (
+            "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            "questionId" TEXT NOT NULL,
+            "topicId" TEXT NOT NULL,
+            "moduleId" TEXT,
+            "subjectId" TEXT,
+            "sprintId" TEXT,
+            "source" TEXT,
+            "difficulty" TEXT,
+            "correct" BOOLEAN NOT NULL,
+            "chosenAnswer" TEXT,
+            "shownAt" DATETIME,
+            "answeredAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            "durationMs" INTEGER,
+            "timeBoxSec" INTEGER,
+            "marks" INTEGER,
+            "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+          );
+        `)
+        await db.$executeRawUnsafe(
+          `CREATE INDEX IF NOT EXISTS "QuestionEvent_topicId_idx" ON "QuestionEvent"("topicId");`
+        )
+        await db.$executeRawUnsafe(
+          `CREATE INDEX IF NOT EXISTS "QuestionEvent_sprintId_idx" ON "QuestionEvent"("sprintId");`
+        )
+        await db.$executeRawUnsafe(
+          `CREATE INDEX IF NOT EXISTS "QuestionEvent_answeredAt_idx" ON "QuestionEvent"("answeredAt");`
+        )
+        await db.$executeRawUnsafe(`
+          CREATE TABLE IF NOT EXISTS "SprintSession" (
+            "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+            "sprintId" TEXT NOT NULL,
+            "label" TEXT,
+            "mode" TEXT NOT NULL DEFAULT 'daily',
+            "startedAt" DATETIME NOT NULL,
+            "finishedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            "questionCount" INTEGER NOT NULL,
+            "attempted" INTEGER NOT NULL,
+            "correct" INTEGER NOT NULL,
+            "score" REAL NOT NULL DEFAULT 0,
+            "totalMarks" REAL NOT NULL DEFAULT 0,
+            "accuracy" INTEGER NOT NULL DEFAULT 0,
+            "timeTakenSec" INTEGER NOT NULL DEFAULT 0,
+            "avgDurationMs" INTEGER,
+            "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            CONSTRAINT "SprintSession_sprintId_key" UNIQUE ("sprintId")
+          );
+        `)
+        await db.$executeRawUnsafe(
+          `CREATE INDEX IF NOT EXISTS "SprintSession_finishedAt_idx" ON "SprintSession"("finishedAt");`
+        )
+      } catch (err) {
+        // Allow retry on the next request; callers swallow errors anyway.
+        console.error("[db] ensureSchema failed:", err)
+        schemaPromise = null
+        throw err
+      }
+    })()
+  }
+  return schemaPromise
+}
